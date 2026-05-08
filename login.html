@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Record Management System - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <h1>CRMS</h1>
+                <p>Crime Record Management System</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label for="station">Police Station:</label>
+                    <select id="station" name="station" required>
+                        <option value="">Select Station</option>
+                        <option value="1">Central Police Station</option>
+                        <option value="2">North Police Station</option>
+                        <option value="3">South Police Station</option>
+                        <option value="4">East Police Station</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+            <div class="login-footer">
+                <p>© 2026 CRMS | Batch E4</p>
+            </div>
+        </div>
+    </div>
+    <script src="login.js?v=5"></script>
+</body>
+</html>

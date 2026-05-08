@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Crime Record Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>CRMS</h2>
+                <button class="toggle-sidebar">☰</button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-module="dashboard">Dashboard</a></li>
+                    <li><a href="#fir" class="nav-link" data-module="fir">FIR Management</a></li>
+                    <li><a href="#suspect" class="nav-link" data-module="suspect">Suspect Management</a></li>
+                    <li><a href="#victim" class="nav-link" data-module="victim">Victim Management</a></li>
+                    <li><a href="#officer" class="nav-link" data-module="officer">Officer Management</a></li>
+                    <li><a href="#case-status" class="nav-link" data-module="case-status">Case Status</a></li>
+                    <li><a href="#analytics" class="nav-link" data-module="analytics">Crime Analytics</a></li>
+                    <li><a href="#prediction" class="nav-link" data-module="prediction">Crime Prediction</a></li>
+                    <li><a href="#logout" class="nav-link" data-module="logout" id="logoutBtn">Logout</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <p id="userDisplay">Officer</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-controls">
+                    <input type="date" id="dateFilter">
+                    <button class="btn-primary">Search</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Module -->
+            <section id="dashboard-module" class="module active">
+                <div class="dashboard-grid">
+                    <div class="card stats-card">
+                        <h3>Total FIRs</h3>
+                        <p class="stat-number" id="totalFIRs">0</p>
+                        <p class="stat-label">Total Recorded</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>Active Cases</h3>
+                        <p class="stat-number" id="activeCases">0</p>
+                        <p class="stat-label">Under Investigation</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>Suspects</h3>
+                        <p class="stat-number" id="totalSuspects">0</p>
+                        <p class="stat-label">Currently Wanted</p>
+                    </div>
+                    <div class="card stats-card">
+                        <h3>Closed Cases</h3>
+                        <p class="stat-number" id="closedCases">0</p>
+                        <p class="stat-label">Resolved</p>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card wide">
+                        <h3>Recent FIRs</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>FIR Number</th>
+                                    <th>Date</th>
+                                    <th>Crime Type</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentFIRsTable">
+                                <tr>
+                                    <td colspan="6">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FIR Management Module -->
+            <section id="fir-module" class="module">
+                <div class="section-header">
+                    <h2>FIR Management</h2>
+                    <button class="btn-primary" id="addFIRBtn">+ Add New FIR</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>FIR Number</th>
+                            <th>Date</th>
+                            <th>Crime Type</th>
+                            <th>Location</th>
+                            <th>Officer</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="firTable">
+                        <tr>
+                            <td colspan="7">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Suspect Management Module -->
+            <section id="suspect-module" class="module">
+                <div class="section-header">
+                    <h2>Suspect Management</h2>
+                    <button class="btn-primary" id="addSuspectBtn">+ Add New Suspect</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Suspect ID</th>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Risk Level</th>
+                            <th>Status</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suspectTable">
+                        <tr>
+                            <td colspan="7">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Victim Management Module -->
+            <section id="victim-module" class="module">
+                <div class="section-header">
+                    <h2>Victim Management</h2>
+                    <button class="btn-primary" id="addVictimBtn">+ Add New Victim</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Victim ID</th>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Gender</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="victimTable">
+                        <tr>
+                            <td colspan="7">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Officer Management Module -->
+            <section id="officer-module" class="module">
+                <div class="section-header">
+                    <h2>Officer Management</h2>
+                    <button class="btn-primary" id="addOfficerBtn">+ Add New Officer</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Badge</th>
+                            <th>Officer Name</th>
+                            <th>Rank</th>
+                            <th>Role</th>
+                            <th>Station</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="officerTable">
+                        <tr>
+                            <td colspan="7">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Case Status Module -->
+            <section id="case-status-module" class="module">
+                <div class="section-header">
+                    <h2>Case Status Tracking</h2>
+                </div>
+                <div class="filter-controls">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Filed">Filed</option>
+                        <option value="Under Investigation">Under Investigation</option>
+                        <option value="Arrest Warrant Issued">Arrest Warrant Issued</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>FIR Number</th>
+                            <th>Crime Type</th>
+                            <th>Current Status</th>
+                            <th>Last Updated</th>
+                            <th>Updated By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caseStatusTable">
+                        <tr>
+                            <td colspan="6">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Crime Analytics Module -->
+            <section id="analytics-module" class="module">
+                <div class="section-header">
+                    <h2>Crime Analytics Dashboard</h2>
+                </div>
+                <div class="analytics-grid">
+                    <div class="card">
+                        <h3>Crime Distribution by Type</h3>
+                        <canvas id="crimeTypeChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Crime by Location</h3>
+                        <canvas id="locationChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Monthly Trends</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Severity Analysis</h3>
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crime Prediction Module -->
+            <section id="prediction-module" class="module">
+                <div class="section-header">
+                    <h2>AI Crime Prediction</h2>
+                </div>
+                <div class="prediction-controls">
+                    <button class="btn-primary" id="runPredictionBtn">Run Prediction Analysis</button>
+                    <button class="btn-secondary" id="viewPredictionReportBtn">View Report</button>
+                </div>
+                <div class="prediction-results" id="predictionResults">
+                    <p>Select parameters and run prediction to see results.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Records -->
+    <div id="recordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <form id="recordForm">
+                <div id="formContainer"></div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Viewing Read Only Data -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeViewModal">&times;</span>
+            <div id="viewContainer" style="padding: 10px; line-height: 1.6;"></div>
+            <div class="form-buttons" style="margin-top: 20px;">
+                <button type="button" class="btn-secondary" onclick="document.getElementById('viewModal').style.display='none'">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js?v=12"></script>
+</body>
+</html>
